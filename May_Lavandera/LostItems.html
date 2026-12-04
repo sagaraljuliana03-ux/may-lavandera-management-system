@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Lost Items · May Lavandera</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="LostItems.css">
+    <style>
+        .new-pill { display:inline-block; margin-left:8px; padding:2px 9px; border-radius:999px; background:#b83232; color:#fff; font-size:10px; font-weight:800; letter-spacing:.06em; vertical-align:middle; }
+        .lost-photos { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+        .lost-photos img { width:56px; height:56px; object-fit:cover; border-radius:8px; border:1px solid #ebe6db; display:block; }
+        td.lost-desc { white-space:normal; min-width:220px; max-width:380px; }
+        .badge.notfound { background:#fbe9e9; color:#b83232; }
+        .badge.claimed  { background:#e8ecf5; color:#1b1f3b; }
+        .outcome-row { display:flex; gap:10px; margin-bottom:18px; }
+        .outcome-opt { flex:1; border:1.5px solid #ddd5c5; border-radius:12px; padding:12px 14px; cursor:pointer; font-weight:700; color:#2d3547; display:flex; align-items:center; gap:8px; }
+        .outcome-opt input { accent-color:#14b8c4; }
+        .outcome-opt:has(input:checked) { border-color:#14b8c4; background:#e0fafc; color:#0e9aa7; }
+        #lost-item-modal input[type="text"] { width:100%; padding:12px 14px; border:1.5px solid #ebe6db; border-radius:12px; font-family:inherit; font-size:15px; outline:none; }
+        .clickable-row { cursor:pointer; transition:background .2s; }
+        .clickable-row:hover { background:#e0fafc; }
+        .d-row { display:flex; gap:12px; padding:10px 0; border-bottom:1px solid #ebe6db; font-size:14px; }
+        .d-row:last-child { border-bottom:none; }
+        .d-label { width:130px; flex-shrink:0; font-size:12px; font-weight:800; color:#8b93a7; text-transform:uppercase; letter-spacing:.06em; padding-top:2px; }
+        .d-value { flex:1; color:#2d3547; font-weight:600; word-break:break-word; }
+        .d-photos { display:flex; gap:10px; flex-wrap:wrap; }
+        .d-photos img { width:120px; height:120px; object-fit:cover; border-radius:12px; border:1px solid #ebe6db; display:block; }
+    </style>
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-shell">
+        <nav class="sidebar">
+            <div class="sidebar-logo"><i class="fas fa-water"></i> May Lavandera</div>
+            <ul>
+                <li onclick="window.location.href='Adashboard.html'"><i class="fas fa-home"></i> Dashboard</li>
+                <li onclick="window.location.href='Rcustomer.html'"><i class="fas fa-user-plus"></i> Register Customer</li>
+                <li onclick="window.location.href='Customers.html'"><i class="fas fa-users"></i> Customers</li>
+                <li onclick="window.location.href='Corder.html'"><i class="fas fa-plus-circle"></i> Record Order</li>
+                <li onclick="window.location.href='Ustatus.html'"><i class="fas fa-sync-alt"></i> Update Status</li>
+                <li onclick="window.location.href='POS.html'"><i class="fas fa-cash-register"></i> POS</li>
+                <li onclick="window.location.href='Sorder.html'"><i class="fas fa-clock-rotate-left"></i> History</li>
+                <li class="active"><i class="fas fa-box-open"></i> Lost Items</li>
+                <li onclick="window.location.href='Messages.html'"><i class="fas fa-comments"></i> Messages</li>
+                <li onclick="window.location.href='Greport.html'"><i class="fas fa-chart-bar"></i> Generate Report</li>
+                <li id="nav-admin" style="display:none;" onclick="window.location.href='Sadmin.html'"><i class="fas fa-user-shield"></i> Admin</li>
+            </ul>
+            <div class="sidebar-bottom">
+                <li onclick="openLogoutModal()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-crumbs">
+                    <span class="crumb-muted">Dashboard</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="crumb-active">Lost Items</span>
+                </div>
+                <div class="user-profile">
+                    <span>…</span>
+                    <div class="avatar">·</div>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <div class="page-body-inner">
+                    <div class="stats-grid-small">
+                        <div class="stat-box"><strong>0</strong> Open cases</div>
+                        <div class="stat-box"><strong>0</strong> Resolved</div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>REPORTED BY</th><th>ITEM</th><th>STATUS</th><th>ACTION</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td colspan="5" style="text-align:center;color:#55607a;padding:40px;">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="lost-item-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Resolve lost item</h3>
+                <button class="close-btn" onclick="closeLostItemModal()"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="outcome-row">
+                <label class="outcome-opt"><input type="radio" name="lost-outcome" value="found" checked> <span><i class="fas fa-circle-check"></i> Found</span></label>
+                <label class="outcome-opt"><input type="radio" name="lost-outcome" value="not_found"> <span><i class="fas fa-circle-xmark"></i> Not found</span></label>
+            </div>
+
+            <div id="found-fields">
+                <div class="input-group">
+                    <label>Where was it found?</label>
+                    <textarea id="lost-found-note" rows="3" placeholder="e.g. Found inside dryer #2. Ready to be claimed at the counter."></textarea>
+                </div>
+            </div>
+
+            <div id="notfound-fields" style="display:none;">
+                <div class="input-group">
+                    <label>Compensation offered</label>
+                    <input type="text" id="lost-comp" placeholder="e.g. ₱500 refund or free next wash">
+                </div>
+                <div class="input-group">
+                    <label>Message to customer (optional)</label>
+                    <textarea id="lost-notfound-note" rows="2" placeholder="e.g. We searched all machines and could not locate it."></textarea>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeLostItemModal()">Cancel</button>
+                <button class="btn-primary" onclick="resolveItem()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="lost-detail-modal" class="modal-overlay">
+        <div class="modal-content" style="max-height:90vh;overflow-y:auto;">
+            <div class="modal-header">
+                <h3>Lost item details</h3>
+                <button class="close-btn" onclick="closeDetailModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="lost-detail-body"></div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeDetailModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="logout-modal" class="logout-modal-overlay">
+        <div class="logout-modal">
+            <div class="logout-modal-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <h3>Log out?</h3>
+            <p>You'll be signed out of your account. You can log back in anytime.</p>
+            <div class="logout-modal-actions">
+                <button type="button" class="logout-modal-cancel" onclick="closeLogoutModal()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button type="button" class="logout-modal-confirm" onclick="confirmLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Log out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api_client.js"></script>
+    <script src="LostItems.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>POS · May Lavandera</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="Sorder.css">
+    <link rel="stylesheet" href="extra.css">
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-shell">
+        <nav class="sidebar">
+            <div class="sidebar-logo"><i class="fas fa-water"></i> May Lavandera</div>
+            <ul>
+                <li onclick="window.location.href='Adashboard.html'"><i class="fas fa-home"></i> Dashboard</li>
+                <li onclick="window.location.href='Rcustomer.html'"><i class="fas fa-user-plus"></i> Register Customer</li>
+                <li onclick="window.location.href='Customers.html'"><i class="fas fa-users"></i> Customers</li>
+                <li onclick="window.location.href='Corder.html'"><i class="fas fa-plus-circle"></i> Record Order</li>
+                <li onclick="window.location.href='Ustatus.html'"><i class="fas fa-sync-alt"></i> Update Status</li>
+                <li class="active"><i class="fas fa-cash-register"></i> POS</li>
+                <li onclick="window.location.href='Sorder.html'"><i class="fas fa-clock-rotate-left"></i> History</li>
+                <li onclick="window.location.href='LostItems.html'"><i class="fas fa-box-open"></i> Lost Items</li>
+                <li onclick="window.location.href='Messages.html'"><i class="fas fa-comments"></i> Messages</li>
+                <li onclick="window.location.href='Greport.html'"><i class="fas fa-chart-bar"></i> Generate Report</li>
+                <li id="nav-admin" style="display:none;" onclick="window.location.href='Sadmin.html'"><i class="fas fa-user-shield"></i> Admin</li>
+            </ul>
+            <div class="sidebar-bottom">
+                <li onclick="openLogoutModal()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-crumbs">
+                    <span class="crumb-muted">Dashboard</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="crumb-active">POS / Transactions</span>
+                </div>
+                <div class="user-profile">
+                    <span>…</span>
+                    <div class="avatar">·</div>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <div class="page-body-inner">
+                    <div class="stat-row">
+                        <div class="stat-mini"><div class="v" id="s-total">₱0.00</div><div class="l">Today's collections</div></div>
+                        <div class="stat-mini"><div class="v" id="s-cash">₱0.00</div><div class="l">Cash</div></div>
+                        <div class="stat-mini"><div class="v" id="s-gcash">₱0.00</div><div class="l">GCash</div></div>
+                        <div class="stat-mini"><div class="v" id="s-card">₱0.00</div><div class="l">Card</div></div>
+                        <div class="stat-mini"><div class="v" id="s-count">0</div><div class="l">Transactions today</div></div>
+                    </div>
+
+                    <div class="pos-grid">
+                        <!-- LEFT: choose what to charge -->
+                        <div class="panel">
+                            <div class="tabs-bar" style="margin-bottom:14px;">
+                                <button type="button" class="tab active" id="mode-open"><i class="fas fa-receipt"></i> Unpaid orders</button>
+                                <button type="button" class="tab" id="mode-new"><i class="fas fa-plus"></i> New sale</button>
+                            </div>
+
+                            <div id="panel-open">
+                                <input type="text" id="pos-search" class="field" placeholder="Search by order ID or customer…" autocomplete="off">
+                                <div class="order-list" id="pos-list"></div>
+                            </div>
+
+                            <div id="panel-new" style="display:none;">
+                                <label class="flabel" for="c-search">Customer</label>
+                                <input type="text" id="c-search" class="field" placeholder="Search name, email or phone…" autocomplete="off">
+                                <div class="picker" id="c-results" style="display:none;"></div>
+                                <div id="c-chosen"></div>
+                                <p class="muted" style="font-size:13px;margin-top:8px;">Not registered yet? <a href="Rcustomer.html" style="color:#0e9aa7;font-weight:700;">Register the customer first</a>.</p>
+
+                                <label class="flabel" for="n-service">Service</label>
+                                <select id="n-service" class="field">
+                                    <option>Wash &amp; Fold</option>
+                                    <option>Wash + Dry</option>
+                                </select>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                                    <div><label class="flabel" for="n-weight">Weight (kg)</label><input type="number" id="n-weight" class="field" min="0.5" step="0.5" value="3"></div>
+                                    <div><label class="flabel" for="n-items">Items</label><input type="number" id="n-items" class="field" min="1" step="1" value="8"></div>
+                                </div>
+                                <label class="flabel" for="n-notes">Notes (optional)</label>
+                                <input type="text" id="n-notes" class="field" placeholder="e.g. Separate whites">
+                                <button type="button" class="btn-main block" id="n-add" style="margin-top:18px;"><i class="fas fa-arrow-right"></i> Continue to payment</button>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: payment -->
+                        <div class="panel">
+                            <h3>Payment</h3>
+                            <div id="pay-empty" class="muted" style="padding:30px 0;text-align:center;">Select an unpaid order, or start a new sale.</div>
+
+                            <div id="pay-box" style="display:none;">
+                                <div style="font-weight:700;color:#1b1f3b;" id="p-customer"></div>
+                                <div class="muted" style="font-size:13px;" id="p-order"></div>
+
+                                <label class="flabel" for="p-weight">Weight (kg), confirm on the scale</label>
+                                <input type="number" id="p-weight" class="field" min="0.5" step="0.1">
+                                <div class="muted" style="font-size:13px;margin-top:6px;" id="p-rate"></div>
+
+                                <div class="due-box"><div><div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;">Amount due</div><div style="font-size:12px;opacity:.7;" id="p-paid-note"></div></div><div class="amt" id="p-due">₱0.00</div></div>
+
+                                <div class="method-row">
+                                    <label class="method"><input type="radio" name="method" value="Cash" checked><i class="fas fa-money-bill-wave"></i> Cash</label>
+                                    <label class="method"><input type="radio" name="method" value="GCash"><i class="fas fa-mobile-screen"></i> GCash</label>
+                                    <label class="method"><input type="radio" name="method" value="Card"><i class="fas fa-credit-card"></i> Card</label>
+                                </div>
+
+                                <div id="row-cash">
+                                    <label class="flabel" for="p-tendered">Cash received (₱)</label>
+                                    <input type="number" id="p-tendered" class="field" min="0" step="0.01">
+                                    <div class="change-line"><span>Change</span><span id="p-change">₱0.00</span></div>
+                                </div>
+                                <div id="row-ref" style="display:none;">
+                                    <label class="flabel" for="p-ref" id="p-ref-label">Reference number</label>
+                                    <input type="text" id="p-ref" class="field" autocomplete="off">
+                                </div>
+
+                                <button type="button" class="btn-main btn-green block" id="p-complete" style="margin-top:14px;"><i class="fas fa-check"></i> Complete payment</button>
+                                <button type="button" class="btn-sm" id="p-cancel" style="margin-top:10px;">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+                            <h3 style="margin:0;">Transactions</h3>
+                            <select id="t-range" class="field" style="width:auto;">
+                                <option value="today">Today</option>
+                                <option value="7">Last 7 days</option>
+                                <option value="30">Last 30 days</option>
+                            </select>
+                        </div>
+                        <div class="muted" id="t-summary" style="margin-bottom:12px;"></div>
+                        <div class="table-container">
+                            <table>
+                                <thead><tr><th>RECEIPT</th><th>TIME</th><th>ORDER</th><th>CUSTOMER</th><th>METHOD</th><th>AMOUNT</th><th>CASHIER</th><th></th></tr></thead>
+                                <tbody id="t-body"><tr><td colspan="8" style="text-align:center;color:#55607a;padding:30px;">Loading…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="modal-ov" id="receipt-modal">
+                        <div class="modal-box" style="max-width:360px;">
+                            <div id="receipt-print" class="receipt"></div>
+                            <div class="modal-actions" style="justify-content:space-between;">
+                                <button type="button" class="btn-sm" id="r-close">Close</button>
+                                <button type="button" class="btn-main" id="r-print"><i class="fas fa-print"></i> Print</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="logout-modal" class="logout-modal-overlay">
+        <div class="logout-modal">
+            <div class="logout-modal-icon"><i class="fas fa-sign-out-alt"></i></div>
+            <h3>Log out?</h3>
+            <p>You'll be signed out of your account. You can log back in anytime.</p>
+            <div class="logout-modal-actions">
+                <button type="button" class="logout-modal-cancel" onclick="closeLogoutModal()"><i class="fas fa-times"></i> Cancel</button>
+                <button type="button" class="logout-modal-confirm" onclick="confirmLogout()"><i class="fas fa-sign-out-alt"></i> Log out</button>
+            </div>
+        </div>
+    </div>
+
+     <script src="api_client.js"></script>
+    <script src="POS.js"></script>
+</body>
+</html>

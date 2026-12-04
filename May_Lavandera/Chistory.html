@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Order History · May Lavandera</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Cdashboard.css">
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="customer-shell">
+        <header class="customer-topbar">
+            <div class="logo-icon"><i class="fas fa-water"></i> May Lavandera</div>
+            <nav class="customer-nav">
+                <a href="Cdashboard.html" class="customer-nav-item"><i class="fas fa-home"></i> Home</a>
+                <a href="Chistory.html" class="customer-nav-item active"><i class="fas fa-clock-rotate-left"></i> History</a>
+                <a href="Clost.html" class="customer-nav-item"><i class="fas fa-box-open"></i> Lost Item</a>
+                <a href="Cmessage.html" class="customer-nav-item"><i class="fas fa-comments"></i> Messages</a>
+                <a href="Cprofile.html" class="customer-nav-item"><i class="fas fa-user"></i> Profile</a>
+            </nav>
+            <div class="customer-topbar-right">
+                <a href="Cprofile.html" class="user-profile" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px;padding:6px 10px;border-radius:12px;">
+                    <span id="profile-name">…</span>
+                    <div class="avatar" id="profile-avatar">·</div>
+                </a>
+                <button class="logout-btn" onclick="openLogoutModal()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></button>
+            </div>
+        </header>
+
+        <main class="customer-main">
+            <h2 style="font-family:'Fraunces',serif;font-size:28px;color:#1b1f3b;margin-bottom:10px;">Order history</h2>
+            <p class="subtitle" style="color:#55607a;margin-bottom:24px;">All your past and current laundry orders.</p>
+
+            <div class="activity-list" id="history-list">
+                <div class="activity-item"><div class="activity-body"><div class="activity-title">Loading…</div></div></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="logout-modal" class="logout-modal-overlay">
+        <div class="logout-modal">
+            <div class="logout-modal-icon"><i class="fas fa-sign-out-alt"></i></div>
+            <h3>Log out?</h3>
+            <p>You'll be signed out of your account. You can log back in anytime.</p>
+            <div class="logout-modal-actions">
+                <button type="button" class="logout-modal-cancel" onclick="closeLogoutModal()"><i class="fas fa-times"></i> Cancel</button>
+                <button type="button" class="logout-modal-confirm" onclick="confirmLogout()"><i class="fas fa-sign-out-alt"></i> Log out</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api_client.js"></script>
+    <script src="Chistory.js"></script>
+</body>
+</html>

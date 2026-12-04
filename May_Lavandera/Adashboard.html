@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Dashboard · May Lavandera</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Adashboard.css">
+    <style>
+        .dashboard-body h3 { margin-top: 30px; }
+        .today-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+        .today-card { background:#fff; border:1px solid #ebe6db; border-radius:16px; padding:20px 22px; box-shadow:0 2px 8px rgba(27,31,59,.05); }
+        .today-num { font-family:'Fraunces',Georgia,serif; font-size:28px; font-weight:700; color:#1b1f3b; line-height:1.1; letter-spacing:-.02em; }
+        .today-label { margin-top:8px; font-size:13px; font-weight:800; color:#2d3547; text-transform:uppercase; letter-spacing:.06em; }
+        .today-sub { margin-top:4px; font-size:13px; color:#55607a; font-weight:500; }
+        .two-col { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:start; margin-top:30px; }
+        .two-col .dash-panel h3 { margin:0; }
+        .dash-panel { background:#fff; border:1px solid #ebe6db; border-radius:20px; padding:22px 22px 8px; box-shadow:0 2px 8px rgba(27,31,59,.05); min-width:0; }
+        .dash-panel-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; }
+        .dash-count { font-size:12px; font-weight:800; color:#fff; background:#b83232; border-radius:999px; padding:3px 10px; }
+        .dash-count:empty { display:none; }
+        .dash-link { font-size:13px; font-weight:700; color:#0e9aa7; text-decoration:none; white-space:nowrap; }
+        .dash-empty { padding:26px 0 30px; text-align:center; color:#55607a; font-size:14px; }
+        .dash-row { display:flex; align-items:center; gap:14px; padding:14px 0; border-top:1px solid #ebe6db; cursor:pointer; }
+        .dash-row:hover .dash-row-title { color:#0e9aa7; }
+        .dash-ico { width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:15px; background:#e0fafc; color:#0e9aa7; }
+        .dash-ico.warn  { background:#fdf2df; color:#a8600f; }
+        .dash-ico.alert { background:#fbe9e9; color:#b83232; }
+        .dash-ico.ok    { background:#e3f5ec; color:#1f7a4c; }
+        .dash-row-body { flex:1; min-width:0; }
+        .dash-row-title { font-weight:700; color:#1b1f3b; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .dash-row-sub { font-size:12px; color:#55607a; margin-top:2px; }
+        .dpill { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap; }
+        .dpill.Received { background:#e8ecf5; color:#1b1f3b; }
+        .dpill.Washing  { background:#e0fafc; color:#0e9aa7; }
+        .dpill.Drying   { background:#e6f0fb; color:#2a5fa8; }
+        .dpill.Ready    { background:#e3f5ec; color:#1f7a4c; }
+        .dpill.Claimed  { background:#eceff5; color:#55607a; }
+        .dpill.unpaid   { background:#fdf2df; color:#a8600f; }
+        .dpill.paid     { background:#e3f5ec; color:#1f7a4c; }
+        @media (max-width: 1000px) { .today-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .two-col { grid-template-columns:1fr; } }
+        @media (max-width: 720px)  { .today-num { font-size:23px; } .today-card { padding:16px; } .quick-actions-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
+    </style>
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-shell">
+        <nav class="sidebar">
+            <div class="sidebar-logo"><i class="fas fa-water"></i> May Lavandera</div>
+            <ul>
+                <li class="active"><i class="fas fa-home"></i> Dashboard</li>
+                <li onclick="window.location.href='Rcustomer.html'"><i class="fas fa-user-plus"></i> Register Customer</li>
+                <li onclick="window.location.href='Customers.html'"><i class="fas fa-users"></i> Customers</li>
+                <li onclick="window.location.href='Corder.html'"><i class="fas fa-plus-circle"></i> Record Order</li>
+                <li onclick="window.location.href='Ustatus.html'"><i class="fas fa-sync-alt"></i> Update Status</li>
+                <li onclick="window.location.href='POS.html'"><i class="fas fa-cash-register"></i> POS</li>
+                <li onclick="window.location.href='Sorder.html'"><i class="fas fa-clock-rotate-left"></i> History</li>
+                <li onclick="window.location.href='LostItems.html'"><i class="fas fa-box-open"></i> Lost Items</li>
+                <li onclick="window.location.href='Messages.html'"><i class="fas fa-comments"></i> Messages</li>
+                <li onclick="window.location.href='Greport.html'"><i class="fas fa-chart-bar"></i> Generate Report</li>
+                <li id="nav-admin" style="display:none;" onclick="window.location.href='Sadmin.html'"><i class="fas fa-user-shield"></i> Admin</li>
+            </ul>
+            <div class="sidebar-bottom">
+                <li onclick="openLogoutModal()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-crumbs">
+                    <span class="crumb-muted">Dashboard</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="crumb-active">Overview</span>
+                </div>
+                <div class="user-profile">
+                    <span>…</span>
+                    <div class="avatar">·</div>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <h2 id="dash-greeting">Welcome back</h2>
+                <p class="subtitle">Here's what's happening at the shop right now.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card pending">
+                        <div class="stat-num" id="stat-received">0</div>
+                        <div class="stat-label">New / Received</div>
+                        <div class="stat-sub">Waiting to start washing</div>
+                    </div>
+                    <div class="stat-card washing">
+                        <div class="stat-num" id="stat-active">0</div>
+                        <div class="stat-label">In progress</div>
+                        <div class="stat-sub">Washing or drying</div>
+                    </div>
+                    <div class="stat-card ready">
+                        <div class="stat-num" id="stat-ready">0</div>
+                        <div class="stat-label">Ready for pickup</div>
+                        <div class="stat-sub">Customers waiting</div>
+                    </div>
+                    <div class="stat-card claimed">
+                        <div class="stat-num" id="stat-claimed">0</div>
+                        <div class="stat-label">Claimed</div>
+                        <div class="stat-sub">Completed orders</div>
+                    </div>
+                </div>
+
+                <h3>Quick actions</h3>
+                <div class="quick-actions-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+                    <div class="action-card" onclick="window.location.href='Corder.html'">
+                        <div class="icon-box"><i class="fas fa-plus-circle"></i></div>
+                        <h4>Record Order</h4>
+                    </div>
+                    <div class="action-card" onclick="window.location.href='Ustatus.html'">
+                        <div class="icon-box"><i class="fas fa-sync-alt"></i></div>
+                        <h4>Update Status</h4>
+                    </div>
+                    <div class="action-card" onclick="window.location.href='POS.html'">
+                        <div class="icon-box"><i class="fas fa-cash-register"></i></div>
+                        <h4>POS / Payments</h4>
+                    </div>
+                    <div class="action-card" onclick="window.location.href='Ustatus.html?scan=1'">
+                        <div class="icon-box"><i class="fas fa-qrcode"></i></div>
+                        <h4>Scan pickup QR</h4>
+                    </div>
+                </div>
+
+                <h3>Today</h3>
+                <div class="today-grid">
+                    <div class="today-card">
+                        <div class="today-num" id="today-collected">₱0.00</div>
+                        <div class="today-label">Collected today</div>
+                        <div class="today-sub" id="today-methods">Cash ₱0 · GCash ₱0 · Card ₱0</div>
+                    </div>
+                    <div class="today-card">
+                        <div class="today-num" id="today-received">0</div>
+                        <div class="today-label">Orders received</div>
+                        <div class="today-sub">Recorded today</div>
+                    </div>
+                    <div class="today-card">
+                        <div class="today-num" id="today-claimed">0</div>
+                        <div class="today-label">Orders claimed</div>
+                        <div class="today-sub">Picked up today</div>
+                    </div>
+                    <div class="today-card">
+                        <div class="today-num" id="today-payments">0</div>
+                        <div class="today-label">Payments taken</div>
+                        <div class="today-sub">Transactions today</div>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <section class="dash-panel">
+                        <div class="dash-panel-head">
+                            <h3>Needs attention</h3>
+                            <span class="dash-count" id="attention-count"></span>
+                        </div>
+                        <div id="attention-list"><div class="dash-empty">Loading…</div></div>
+                    </section>
+
+                    <section class="dash-panel">
+                        <div class="dash-panel-head">
+                            <h3>Recent orders</h3>
+                            <a href="Sorder.html" class="dash-link">History <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div id="recent-list"><div class="dash-empty">Loading…</div></div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="logout-modal" class="logout-modal-overlay">
+        <div class="logout-modal">
+            <div class="logout-modal-icon"><i class="fas fa-sign-out-alt"></i></div>
+            <h3>Log out?</h3>
+            <p>You'll be signed out of your account. You can log back in anytime.</p>
+            <div class="logout-modal-actions">
+                <button type="button" class="logout-modal-cancel" onclick="closeLogoutModal()"><i class="fas fa-times"></i> Cancel</button>
+                <button type="button" class="logout-modal-confirm" onclick="confirmLogout()"><i class="fas fa-sign-out-alt"></i> Log out</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api_client.js"></script>
+    <script src="Adashboard.js"></script>
+</body>
+</html>

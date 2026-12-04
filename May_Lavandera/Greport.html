@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Generate Report · May Lavandera</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Greport.css">
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-shell">
+        <nav class="sidebar">
+            <div class="sidebar-logo"><i class="fas fa-water"></i> May Lavandera</div>
+            <ul>
+                <li onclick="window.location.href='Adashboard.html'"><i class="fas fa-home"></i> Dashboard</li>
+                <li onclick="window.location.href='Rcustomer.html'"><i class="fas fa-user-plus"></i> Register Customer</li>
+                <li onclick="window.location.href='Customers.html'"><i class="fas fa-users"></i> Customers</li>
+                <li onclick="window.location.href='Corder.html'"><i class="fas fa-plus-circle"></i> Record Order</li>
+                <li onclick="window.location.href='Ustatus.html'"><i class="fas fa-sync-alt"></i> Update Status</li>
+                <li onclick="window.location.href='POS.html'"><i class="fas fa-cash-register"></i> POS</li>
+                <li onclick="window.location.href='Sorder.html'"><i class="fas fa-clock-rotate-left"></i> History</li>
+                <li onclick="window.location.href='LostItems.html'"><i class="fas fa-box-open"></i> Lost Items</li>
+                <li onclick="window.location.href='Messages.html'"><i class="fas fa-comments"></i> Messages</li>
+                <li class="active"><i class="fas fa-chart-bar"></i> Generate Report</li>
+                <li id="nav-admin" style="display:none;" onclick="window.location.href='Sadmin.html'"><i class="fas fa-user-shield"></i> Admin</li>
+            </ul>
+            <div class="sidebar-bottom">
+                <li onclick="openLogoutModal()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-crumbs">
+                    <span class="crumb-muted">Dashboard</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="crumb-active">Generate Report</span>
+                </div>
+                <div class="user-profile">
+                    <span>…</span>
+                    <div class="avatar">·</div>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <div class="page-body-inner">
+
+                    <div style="display:flex;gap:8px;margin-bottom:22px;background:#fff;padding:6px;border-radius:12px;border:1px solid #ebe6db;width:fit-content;">
+                        <button class="range-btn active" data-days="7" onclick="setRange(7)"
+                            style="padding:10px 20px;border:none;background:transparent;font-family:inherit;font-weight:700;font-size:14px;border-radius:8px;cursor:pointer;color:#55607a;">
+                            Last 7 days
+                        </button>
+                        <button class="range-btn" data-days="30" onclick="setRange(30)"
+                            style="padding:10px 20px;border:none;background:transparent;font-family:inherit;font-weight:700;font-size:14px;border-radius:8px;cursor:pointer;color:#55607a;">
+                            Last 30 days
+                        </button>
+                        <button class="range-btn" data-days="0" onclick="setRange(0)"
+                            style="padding:10px 20px;border:none;background:transparent;font-family:inherit;font-weight:700;font-size:14px;border-radius:8px;cursor:pointer;color:#55607a;">
+                            All time
+                        </button>
+                    </div>
+
+                    <div class="report-stats">
+                        <div class="stat-card"><div class="stat-num">₱0</div><div class="stat-label">Total Sales</div></div>
+                        <div class="stat-card"><div class="stat-num">0</div><div class="stat-label">Orders</div></div>
+                        <div class="stat-card"><div class="stat-num">₱0.00</div><div class="stat-label">Avg. per Order</div></div>
+                        <div class="stat-card"><div class="stat-num">0%</div><div class="stat-label">Ready / Claimed Rate</div></div>
+                    </div>
+
+                    <div class="chart-placeholder" id="chart-placeholder">
+                        <i class="fas fa-chart-bar"></i>
+                        <p>Daily Sales Chart Area</p>
+                    </div>
+
+                    <div id="status-breakdown"></div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="logout-modal" class="logout-modal-overlay">
+        <div class="logout-modal">
+            <div class="logout-modal-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <h3>Log out?</h3>
+            <p>You'll be signed out of your account. You can log back in anytime.</p>
+            <div class="logout-modal-actions">
+                <button type="button" class="logout-modal-cancel" onclick="closeLogoutModal()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button type="button" class="logout-modal-confirm" onclick="confirmLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Log out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .range-btn.active { background: #1b1f3b !important; color: #fff !important; }
+    </style>
+
+    <script src="api_client.js"></script>
+    <script src="Greport.js"></script>
+</body>
+</html>

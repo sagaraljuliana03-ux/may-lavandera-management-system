@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Admin Overview · May Lavandera</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Adashboard.css">
+    <style>
+        .adm-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:8px; }
+        .adm-head .subtitle { margin-bottom:0 !important; }
+        .range-tabs { display:flex; gap:6px; background:#fff; padding:5px; border-radius:12px; border:1px solid #ebe6db; }
+        .range-tabs button { padding:9px 16px; border:none; background:transparent; font-family:inherit; font-weight:700; font-size:13px; border-radius:8px; cursor:pointer; color:#55607a; }
+        .range-tabs button.active { background:#1b1f3b; color:#fff; }
+        .dashboard-body h3 { margin-top:30px; }
+        .kpi-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:22px; }
+        .kpi { background:#fff; border:1px solid #ebe6db; border-radius:16px; padding:20px 22px; box-shadow:0 2px 8px rgba(27,31,59,.05); position:relative; overflow:hidden; }
+        .kpi::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,#2e3763,#14b8c4); }
+        .kpi-num { font-family:'Fraunces',Georgia,serif; font-size:28px; font-weight:700; color:#1b1f3b; line-height:1.1; letter-spacing:-.02em; }
+        .kpi-label { margin-top:8px; font-size:12px; font-weight:800; color:#2d3547; text-transform:uppercase; letter-spacing:.06em; }
+        .kpi-sub { margin-top:4px; font-size:13px; color:#55607a; font-weight:500; }
+        .two-col { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:start; margin-top:22px; }
+        .two-col.wide-left { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); }
+        .panel-x { background:#fff; border:1px solid #ebe6db; border-radius:20px; padding:22px; box-shadow:0 2px 8px rgba(27,31,59,.05); min-width:0; }
+        .panel-x-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+        .panel-x-head h3 { margin:0 !important; font-size:18px; }
+        .dash-link { font-size:13px; font-weight:700; color:#0e9aa7; text-decoration:none; white-space:nowrap; cursor:pointer; }
+        .dash-empty { padding:22px 0; text-align:center; color:#55607a; font-size:14px; }
+        .row-x { display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid #ebe6db; }
+        .row-x:first-child { border-top:none; }
+        .row-body { flex:1; min-width:0; }
+        .row-title { font-weight:700; color:#1b1f3b; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .row-sub { font-size:12px; color:#55607a; margin-top:2px; }
+        .row-amt { font-weight:800; color:#1b1f3b; font-size:14px; white-space:nowrap; }
+        .pill-x { display:inline-block; padding:4px 11px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap; }
+        .pill-x.green { background:#e3f5ec; color:#1f7a4c; } .pill-x.red { background:#fbe9e9; color:#b83232; }
+        .pill-x.blue { background:#e6f0fb; color:#2a5fa8; } .pill-x.dark { background:#1b1f3b; color:#fff; } .pill-x.amber { background:#fdf2df; color:#a8600f; }
+        .bar-row { margin:14px 0; }
+        .bar-top { display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:#2d3547; margin-bottom:6px; }
+        .bar-track { height:10px; background:#f3ede0; border-radius:999px; overflow:hidden; }
+        .bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#2e3763,#14b8c4); }
+        .chart-wrap { overflow-x:auto; }
+        .setting-line { display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-top:1px solid #ebe6db; font-size:14px; color:#2d3547; }
+        .setting-line:first-of-type { border-top:none; }
+        .setting-line strong { color:#1b1f3b; }
+        .adm-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+        .adm-links a { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:10px; border:1.5px solid #ddd5c5; background:#fff; color:#2d3547; font-weight:700; font-size:13px; text-decoration:none; }
+        .adm-links a:hover { background:#e0fafc; border-color:#3dd0d9; color:#0e9aa7; }
+        @media (max-width:1000px) { .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .two-col, .two-col.wide-left { grid-template-columns:1fr; } }
+        @media (max-width:720px)  { .kpi-num { font-size:23px; } .kpi { padding:16px; } .panel-x { padding:18px; } }
+    </style>
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-shell">
+        <nav class="sidebar">
+            <div class="sidebar-logo"><i class="fas fa-water"></i> May Lavandera</div>
+            <ul>
+                <li class="active"><i class="fas fa-home"></i> Dashboard</li>
+                <li onclick="window.location.href='Rcustomer.html'"><i class="fas fa-user-plus"></i> Register Customer</li>
+                <li onclick="window.location.href='Customers.html'"><i class="fas fa-users"></i> Customers</li>
+                <li onclick="window.location.href='Corder.html'"><i class="fas fa-plus-circle"></i> Record Order</li>
+                <li onclick="window.location.href='Ustatus.html'"><i class="fas fa-sync-alt"></i> Update Status</li>
+                <li onclick="window.location.href='POS.html'"><i class="fas fa-cash-register"></i> POS</li>
+                <li onclick="window.location.href='Sorder.html'"><i class="fas fa-clock-rotate-left"></i> History</li>
+                <li onclick="window.location.href='LostItems.html'"><i class="fas fa-box-open"></i> Lost Items</li>
+                <li onclick="window.location.href='Messages.html'"><i class="fas fa-comments"></i> Messages</li>
+                <li onclick="window.location.href='Greport.html'"><i class="fas fa-chart-bar"></i> Generate Report</li>
+                <li id="nav-admin" style="display:none;" onclick="window.location.href='Sadmin.html'"><i class="fas fa-user-shield"></i> Admin</li>
+            </ul>
+            <div class="sidebar-bottom">
+                <li onclick="openLogoutModal()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-crumbs">
+                    <span class="crumb-muted">Dashboard</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="crumb-active">Admin overview</span>
+                </div>
+                <div class="user-profile">
+                    <span>…</span>
+                    <div class="avatar">·</div>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <div class="adm-head">
+                    <div>
+                        <h2 id="dash-greeting">Admin overview</h2>
+                        <p class="subtitle">Sales, staff and the health of the shop at a glance.</p>
+                    </div>
+                    <div class="range-tabs" id="range-tabs">
+                        <button type="button" data-days="7" class="active">7 days</button>
+                        <button type="button" data-days="30">30 days</button>
+                        <button type="button" data-days="0">All time</button>
+                    </div>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi"><div class="kpi-num" id="k-sales">₱0.00</div><div class="kpi-label">Total sales</div><div class="kpi-sub" id="k-sales-sub">0 orders</div></div>
+                    <div class="kpi"><div class="kpi-num" id="k-collected">₱0.00</div><div class="kpi-label">Collected (POS)</div><div class="kpi-sub" id="k-collected-sub">0 payments</div></div>
+                    <div class="kpi"><div class="kpi-num" id="k-unclaimed">₱0.00</div><div class="kpi-label">Not yet claimed</div><div class="kpi-sub" id="k-unclaimed-sub">Laundry still in the shop</div></div>
+                    <div class="kpi"><div class="kpi-num" id="k-customers">0</div><div class="kpi-label">Customers</div><div class="kpi-sub" id="k-customers-sub">Registered in total</div></div>
+                </div>
+
+                <div class="two-col wide-left">
+                    <section class="panel-x">
+                        <div class="panel-x-head"><h3 id="chart-title">Sales</h3><a class="dash-link" href="Greport.html">Full report <i class="fas fa-arrow-right"></i></a></div>
+                        <div id="sales-chart" class="chart-wrap"><div class="dash-empty">Loading…</div></div>
+                    </section>
+                    <section class="panel-x">
+                        <div class="panel-x-head"><h3>How customers pay</h3></div>
+                        <div id="pay-mix"><div class="dash-empty">Loading…</div></div>
+                    </section>
+                </div>
+
+                <div class="two-col">
+                    <section class="panel-x">
+                        <div class="panel-x-head"><h3>Staff</h3><a class="dash-link" href="Sadmin.html">Manage <i class="fas fa-arrow-right"></i></a></div>
+                        <div id="staff-list"><div class="dash-empty">Loading…</div></div>
+                    </section>
+                    <section class="panel-x">
+                        <div class="panel-x-head"><h3>Collected by staff</h3></div>
+                        <div id="cashier-list"><div class="dash-empty">Loading…</div></div>
+                    </section>
+                </div>
+
+                <div class="two-col">
+                    <section class="panel-x">
+                        <div class="panel-x-head"><h3>Top customers</h3><a class="dash-link" href="Customers.html">All customers <i class="fas fa-arrow-right"></i></a></div>
+                        <div id="top-customers"><div class="dash-empty">Loading…</div></div>
+                    </section>
+                    <section class="panel-x">
+                        <div class="panel-x-head"><h3>Shop settings</h3><a class="dash-link" href="Sadmin.html">Change <i class="fas fa-arrow-right"></i></a></div>
+                        <div id="shop-settings"><div class="dash-empty">Loading…</div></div>
+                        <div class="adm-links">
+                            <a href="Greport.html"><i class="fas fa-chart-bar"></i> Reports</a>
+                            <a href="Sorder.html"><i class="fas fa-clock-rotate-left"></i> History</a>
+                            <a href="LostItems.html"><i class="fas fa-box-open"></i> Lost items</a>
+                            <a href="Adashboard.html?view=floor"><i class="fas fa-store"></i> Counter view</a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="logout-modal" class="logout-modal-overlay">
+        <div class="logout-modal">
+            <div class="logout-modal-icon"><i class="fas fa-sign-out-alt"></i></div>
+            <h3>Log out?</h3>
+            <p>You'll be signed out of your account. You can log back in anytime.</p>
+            <div class="logout-modal-actions">
+                <button type="button" class="logout-modal-cancel" onclick="closeLogoutModal()"><i class="fas fa-times"></i> Cancel</button>
+                <button type="button" class="logout-modal-confirm" onclick="confirmLogout()"><i class="fas fa-sign-out-alt"></i> Log out</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api_client.js?v=5"></script>
+    <script src="Sdashboard.js?v=5"></script>
+</body>
+</html>

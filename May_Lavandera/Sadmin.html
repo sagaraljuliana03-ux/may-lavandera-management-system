@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Super Admin · May Lavandera</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Sorder.css">
+    <link rel="stylesheet" href="extra.css">
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-shell">
+        <nav class="sidebar">
+            <div class="sidebar-logo"><i class="fas fa-water"></i> May Lavandera</div>
+            <ul>
+                <li onclick="window.location.href='Adashboard.html'"><i class="fas fa-home"></i> Dashboard</li>
+                <li onclick="window.location.href='Rcustomer.html'"><i class="fas fa-user-plus"></i> Register Customer</li>
+                <li onclick="window.location.href='Customers.html'"><i class="fas fa-users"></i> Customers</li>
+                <li onclick="window.location.href='Corder.html'"><i class="fas fa-plus-circle"></i> Record Order</li>
+                <li onclick="window.location.href='Ustatus.html'"><i class="fas fa-sync-alt"></i> Update Status</li>
+                <li onclick="window.location.href='POS.html'"><i class="fas fa-cash-register"></i> POS</li>
+                <li onclick="window.location.href='Sorder.html'"><i class="fas fa-clock-rotate-left"></i> History</li>
+                <li onclick="window.location.href='LostItems.html'"><i class="fas fa-box-open"></i> Lost Items</li>
+                <li onclick="window.location.href='Messages.html'"><i class="fas fa-comments"></i> Messages</li>
+                <li onclick="window.location.href='Greport.html'"><i class="fas fa-chart-bar"></i> Generate Report</li>
+                <li id="nav-admin" class="active"><i class="fas fa-user-shield"></i> Admin</li>
+            </ul>
+            <div class="sidebar-bottom">
+                <li onclick="openLogoutModal()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-crumbs">
+                    <span class="crumb-muted">Dashboard</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="crumb-active">Admin</span>
+                </div>
+                <div class="user-profile">
+                    <span>…</span>
+                    <div class="avatar">·</div>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <div class="page-body-inner">
+                    <div class="tabs-bar">
+                        <button type="button" class="tab active" data-tab="accounts"><i class="fas fa-user-shield"></i> Staff accounts</button>
+                        <button type="button" class="tab" data-tab="pricing"><i class="fas fa-peso-sign"></i> Pricing</button>
+                        <button type="button" class="tab" data-tab="trouble"><i class="fas fa-screwdriver-wrench"></i> Troubleshooting</button>
+                    </div>
+
+                    <section id="tab-accounts">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+                            <div class="muted" id="acc-count"></div>
+                            <button type="button" class="btn-main" id="btn-add-staff"><i class="fas fa-plus"></i> Add staff account</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead><tr><th>NAME</th><th>USERNAME</th><th>EMAIL</th><th>ROLE</th><th>STATUS</th><th>PASSWORD</th><th>ACTIONS</th></tr></thead>
+                                <tbody id="acc-body"><tr><td colspan="7" style="text-align:center;color:#55607a;padding:40px;">Loading…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section id="tab-pricing" style="display:none;">
+                        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:flex-start;">
+                            <div class="panel">
+                                <h3>Price per kilo</h3>
+                                <div class="hint">This rate is used for every new order, in the POS and in customer bookings.</div>
+                                <div class="stat-mini" style="margin-bottom:6px;"><div class="v" id="price-now">…</div><div class="l">Current rate</div></div>
+                                <label class="flabel" for="price-input">New price per kilo (₱)</label>
+                                <input type="number" id="price-input" class="field" min="1" max="10000" step="0.5">
+                                <button type="button" class="btn-main block" id="price-save" style="margin-top:18px;"><i class="fas fa-check"></i> Save new price</button>
+                                <p class="muted" style="margin-top:14px;font-size:13px;line-height:1.6;">Orders already recorded keep the price they were sold at. Only new orders use the new rate.</p>
+                            </div>
+                            <div class="panel">
+                                <h3>Price history</h3>
+                                <div class="hint">The last 10 changes.</div>
+                                <div id="price-history"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="tab-trouble" style="display:none;">
+                        <div class="panel" style="max-width:760px;">
+                            <h3>Account troubleshooting</h3>
+                            <div class="hint">A staff member cannot sign in or you cannot edit their account? Enter their email or username and run the checks.</div>
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                                <input type="text" id="diag-input" class="field" style="flex:1;min-width:220px;" placeholder="staff email or username" autocomplete="off">
+                                <button type="button" class="btn-main" id="diag-run"><i class="fas fa-stethoscope"></i> Run checks</button>
+                            </div>
+                            <div id="diag-result" style="margin-top:20px;"></div>
+                        </div>
+                    </section>
+
+                    <div class="modal-ov" id="modal">
+                        <div class="modal-box">
+                            <h3 id="m-title"></h3>
+                            <div id="m-body"></div>
+                            <div class="modal-actions">
+                                <button type="button" class="btn-sm" id="m-cancel">Cancel</button>
+                                <button type="button" class="btn-main" id="m-confirm">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="logout-modal" class="logout-modal-overlay">
+        <div class="logout-modal">
+            <div class="logout-modal-icon"><i class="fas fa-sign-out-alt"></i></div>
+            <h3>Log out?</h3>
+            <p>You'll be signed out of your account. You can log back in anytime.</p>
+            <div class="logout-modal-actions">
+                <button type="button" class="logout-modal-cancel" onclick="closeLogoutModal()"><i class="fas fa-times"></i> Cancel</button>
+                <button type="button" class="logout-modal-confirm" onclick="confirmLogout()"><i class="fas fa-sign-out-alt"></i> Log out</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api_client.js"></script>
+    <script src="Sadmin.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Update Status · May Lavandera</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Sorder.css">
+    <style>
+        .badge.received { background:#e8ecf5; color:#1b1f3b; }
+        .badge.claimed  { background:#e3f4ea; color:#1f7a4c; }
+        .action-cell    { display:flex; gap:8px; flex-wrap:wrap; }
+
+        .btn-sm { padding:10px 18px; font-size:14px; font-weight:700; border-radius:8px; border:1.5px solid #ddd5c5; background:#fff; color:#2d3547; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px; transition:all .2s; }
+        .btn-sm:hover:not(:disabled) { background:#e0fafc; border-color:#3dd0d9; color:#0e9aa7; }
+        .btn-sm:disabled { opacity:.5; cursor:not-allowed; }
+    </style>
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-shell">
+        <nav class="sidebar">
+            <div class="sidebar-logo"><i class="fas fa-water"></i> May Lavandera</div>
+            <ul>
+                <li onclick="window.location.href='Adashboard.html'"><i class="fas fa-home"></i> Dashboard</li>
+                <li onclick="window.location.href='Rcustomer.html'"><i class="fas fa-user-plus"></i> Register Customer</li>
+                <li onclick="window.location.href='Customers.html'"><i class="fas fa-users"></i> Customers</li>
+                <li onclick="window.location.href='Corder.html'"><i class="fas fa-plus-circle"></i> Record Order</li>
+                <li class="active"><i class="fas fa-sync-alt"></i> Update Status</li>
+                <li onclick="window.location.href='POS.html'"><i class="fas fa-cash-register"></i> POS</li>
+                <li onclick="window.location.href='Sorder.html'"><i class="fas fa-clock-rotate-left"></i> History</li>
+                <li onclick="window.location.href='LostItems.html'"><i class="fas fa-box-open"></i> Lost Items</li>
+                <li onclick="window.location.href='Messages.html'"><i class="fas fa-comments"></i> Messages</li>
+                <li onclick="window.location.href='Greport.html'"><i class="fas fa-chart-bar"></i> Generate Report</li>
+                <li id="nav-admin" style="display:none;" onclick="window.location.href='Sadmin.html'"><i class="fas fa-user-shield"></i> Admin</li>
+            </ul>
+            <div class="sidebar-bottom">
+                <li onclick="openLogoutModal()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-crumbs">
+                    <span class="crumb-muted">Dashboard</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="crumb-active">Update Status</span>
+                </div>
+                <div class="user-profile">
+                    <span>…</span>
+                    <div class="avatar">·</div>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <div class="page-body-inner">
+                    <div class="search-bar-large">
+                        <input type="text" id="ustatus-search" placeholder="Search by order ID or customer name…" autocomplete="off">
+                        <button type="button" class="btn-primary" id="ustatus-filter-btn"><i class="fas fa-search"></i> Filter</button>
+                        <button type="button" class="btn-primary" id="ustatus-scan-btn"><i class="fas fa-qrcode"></i> Scan QR</button>
+                    </div>
+
+                    <div id="scan-result" style="display:none;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:14px;margin-bottom:18px;border:1.5px solid #ebe6db;background:#fff;"></div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ORDER ID</th>
+                                    <th>CUSTOMER</th>
+                                    <th>SERVICE</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ustatus-tbody">
+                                <tr><td colspan="5" style="text-align:center;color:#55607a;padding:40px;">Loading…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="scan-modal" class="logout-modal-overlay">
+        <div class="logout-modal" style="max-width:440px;">
+            <h3>Scan pickup QR</h3>
+            <video id="scan-video" playsinline muted style="width:100%;max-height:320px;border-radius:14px;background:#10141f;object-fit:cover;margin:6px 0 12px;"></video>
+            <div id="scan-status" style="display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;color:#2a5fa8;background:#e6f0fb;border-radius:10px;padding:10px 12px;margin-bottom:10px;">Starting camera…</div>
+            <p id="scan-msg" style="margin-bottom:14px;font-size:13px;">Hold the QR code 15–30 cm from the camera, keep it flat and avoid glare.</p>
+            <label for="scan-photo" class="btn-sm" style="display:flex;justify-content:center;width:100%;margin-bottom:14px;cursor:pointer;padding:12px;">
+                <i class="fas fa-camera"></i> Take a photo of the QR instead
+            </label>
+            <input type="file" id="scan-photo" accept="image/*" capture="environment" style="display:none;">
+            <div class="logout-modal-actions">
+                <button type="button" class="logout-modal-cancel" onclick="closeScanner()"><i class="fas fa-times"></i> Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="logout-modal" class="logout-modal-overlay">
+        <div class="logout-modal">
+            <div class="logout-modal-icon"><i class="fas fa-sign-out-alt"></i></div>
+            <h3>Log out?</h3>
+            <p>You'll be signed out of your account. You can log back in anytime.</p>
+            <div class="logout-modal-actions">
+                <button type="button" class="logout-modal-cancel" onclick="closeLogoutModal()"><i class="fas fa-times"></i> Cancel</button>
+                <button type="button" class="logout-modal-confirm" onclick="confirmLogout()"><i class="fas fa-sign-out-alt"></i> Log out</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function ustatusLoadFail(file) {
+            var tb = document.getElementById('ustatus-tbody');
+            if (tb) tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#b42318;padding:40px;">Could not load <b>' + file + '</b>. Check the file name (case-sensitive) and path.</td></tr>';
+        }
+    </script>
+    <script src="api_client.js" onerror="ustatusLoadFail('api_client.js')"></script>
+    <script src="Ustatus.js?v=4" onerror="ustatusLoadFail('Ustatus.js')"></script>
+</body>
+</html>

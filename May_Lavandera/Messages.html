@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Messages · May Lavandera</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Sorder.css">
+    <style>
+        .msg-layout { display:grid; grid-template-columns:340px minmax(0,1fr); background:#fff; border:1px solid #ebe6db; border-radius:20px; overflow:hidden; height:calc(100vh - 190px); min-height:480px; box-shadow:0 2px 8px rgba(27,31,59,.05); }
+        .msg-list { border-right:1px solid #ebe6db; overflow-y:auto; min-width:0; }
+        .msg-list-head { padding:16px 18px; border-bottom:1px solid #ebe6db; font-family:'Fraunces',serif; font-weight:700; color:#1b1f3b; font-size:17px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; background:#fff; z-index:1; }
+        .thread { display:flex; gap:12px; padding:14px 18px; border-bottom:1px solid #f1ede3; cursor:pointer; align-items:center; }
+        .thread:hover { background:#f4fdfe; }
+        .thread.active { background:#e0fafc; box-shadow:inset 4px 0 0 #14b8c4; }
+        .t-avatar { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#3b4785,#4c5aa8); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:700; flex-shrink:0; }
+        .t-body { flex:1; min-width:0; }
+        .t-name { font-weight:700; color:#1b1f3b; font-size:14px; display:flex; justify-content:space-between; gap:8px; }
+        .t-time { font-size:11px; font-weight:600; color:#8b93a7; white-space:nowrap; }
+        .t-last { font-size:13px; color:#55607a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+        .t-unread { background:#b83232; color:#fff; border-radius:999px; font-size:11px; font-weight:800; min-width:20px; height:20px; padding:0 6px; display:inline-flex; align-items:center; justify-content:center; }
+        .thread.unread .t-name, .thread.unread .t-last { color:#1b1f3b; font-weight:800; }
+        .msg-chat { display:flex; flex-direction:column; min-width:0; min-height:0; }
+        .msg-chat-head { padding:14px 20px; border-bottom:1px solid #ebe6db; background:#fbfaf7; display:flex; align-items:center; gap:12px; }
+        .msg-back { display:none; border:1.5px solid #ddd5c5; background:#fff; border-radius:10px; width:38px; height:38px; cursor:pointer; color:#2d3547; }
+        .msg-chat-title { font-weight:800; color:#1b1f3b; }
+        .msg-chat-sub { font-size:12px; color:#55607a; }
+        .msg-stream { flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:12px; }
+        .msg-empty { margin:auto; text-align:center; color:#55607a; max-width:280px; line-height:1.6; }
+        .bubble-wrap { display:flex; flex-direction:column; max-width:78%; }
+        .bubble-wrap.me { align-self:flex-end; align-items:flex-end; }
+        .bubble-wrap.them { align-self:flex-start; align-items:flex-start; }
+        .bubble { padding:11px 15px; border-radius:18px; font-size:15px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+        .me .bubble { background:linear-gradient(135deg,#2e3763,#3b4785); color:#fff; border-bottom-right-radius:6px; }
+        .them .bubble { background:#f3ede0; color:#1b1f3b; border-bottom-left-radius:6px; }
+        .bubble-meta { font-size:11px; color:#8b93a7; margin-top:4px; padding:0 4px; }
+        .bubble-order { font-size:11px; font-weight:800; letter-spacing:.04em; color:#0e9aa7; margin-bottom:3px; padding:0 4px; }
+        .msg-compose { border-top:1px solid #ebe6db; padding:14px 16px; background:#fbfaf7; display:flex; gap:10px; align-items:flex-end; }
+        .msg-compose textarea { flex:1; resize:none; max-height:120px; padding:12px 14px; border:1.5px solid #ebe6db; border-radius:14px; font-family:inherit; font-size:15px; outline:none; background:#fff; color:#1b1f3b; }
+        .msg-compose textarea:focus { border-color:#14b8c4; box-shadow:0 0 0 4px rgba(20,184,196,.14); }
+        .msg-send { height:46px; padding:0 20px; border-radius:12px; border:none; background:linear-gradient(135deg,#2e3763,#3b4785); color:#fff; cursor:pointer; font-family:inherit; font-weight:700; font-size:14px; display:inline-flex; align-items:center; gap:8px; }
+        .msg-send:disabled { opacity:.5; cursor:not-allowed; }
+        .list-empty { padding:40px 20px; text-align:center; color:#55607a; font-size:14px; }
+        @media (max-width:900px) {
+            .msg-layout { grid-template-columns:1fr; height:calc(100vh - 200px); }
+            .msg-chat { display:none; }
+            .msg-layout.show-chat .msg-list { display:none; }
+            .msg-layout.show-chat .msg-chat { display:flex; }
+            .msg-back { display:inline-flex; align-items:center; justify-content:center; }
+            .bubble-wrap { max-width:90%; }
+        }
+    </style>
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-shell">
+        <nav class="sidebar">
+            <div class="sidebar-logo"><i class="fas fa-water"></i> May Lavandera</div>
+            <ul>
+                <li onclick="window.location.href='Adashboard.html'"><i class="fas fa-home"></i> Dashboard</li>
+                <li onclick="window.location.href='Rcustomer.html'"><i class="fas fa-user-plus"></i> Register Customer</li>
+                <li onclick="window.location.href='Customers.html'"><i class="fas fa-users"></i> Customers</li>
+                <li onclick="window.location.href='Corder.html'"><i class="fas fa-plus-circle"></i> Record Order</li>
+                <li onclick="window.location.href='Ustatus.html'"><i class="fas fa-sync-alt"></i> Update Status</li>
+                <li onclick="window.location.href='POS.html'"><i class="fas fa-cash-register"></i> POS</li>
+                <li onclick="window.location.href='Sorder.html'"><i class="fas fa-clock-rotate-left"></i> History</li>
+                <li onclick="window.location.href='LostItems.html'"><i class="fas fa-box-open"></i> Lost Items</li>
+                <li class="active"><i class="fas fa-comments"></i> Messages</li>
+                <li onclick="window.location.href='Greport.html'"><i class="fas fa-chart-bar"></i> Generate Report</li>
+                <li id="nav-admin" style="display:none;" onclick="window.location.href='Sadmin.html'"><i class="fas fa-user-shield"></i> Admin</li>
+            </ul>
+            <div class="sidebar-bottom">
+                <li onclick="openLogoutModal()"><i class="fas fa-sign-out-alt"></i> Logout</li>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-crumbs">
+                    <span class="crumb-muted">Dashboard</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="crumb-active">Messages</span>
+                </div>
+                <div class="user-profile">
+                    <span>…</span>
+                    <div class="avatar">·</div>
+                </div>
+            </header>
+
+            <div class="page-body">
+                <div class="page-body-inner">
+                    <div class="msg-layout" id="msg-layout">
+                        <aside class="msg-list">
+                            <div class="msg-list-head"><span>Customer messages</span><span class="t-unread" id="total-unread" style="display:none;"></span></div>
+                            <div id="thread-list"><div class="list-empty">Loading…</div></div>
+                        </aside>
+
+                        <section class="msg-chat">
+                            <div class="msg-chat-head" id="chat-head" style="display:none;">
+                                <button type="button" class="msg-back" id="msg-back" aria-label="Back to the list"><i class="fas fa-arrow-left"></i></button>
+                                <div>
+                                    <div class="msg-chat-title" id="chat-name"></div>
+                                    <div class="msg-chat-sub" id="chat-contact"></div>
+                                </div>
+                            </div>
+                            <div class="msg-stream" id="msg-stream">
+                                <div class="msg-empty"><i class="fas fa-comments" style="font-size:36px;color:#7ee3e9;display:block;margin-bottom:10px;"></i>Choose a conversation on the left to read and reply.</div>
+                            </div>
+                            <div class="msg-compose" id="msg-compose" style="display:none;">
+                                <textarea id="reply-input" rows="1" maxlength="1000" placeholder="Type your reply… (Enter to send)"></textarea>
+                                <button type="button" class="msg-send" id="reply-send"><i class="fas fa-paper-plane"></i> Send</button>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="logout-modal" class="logout-modal-overlay">
+        <div class="logout-modal">
+            <div class="logout-modal-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <h3>Log out?</h3>
+            <p>You'll be signed out of your account. You can log back in anytime.</p>
+            <div class="logout-modal-actions">
+                <button type="button" class="logout-modal-cancel" onclick="closeLogoutModal()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button type="button" class="logout-modal-confirm" onclick="confirmLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Log out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api_client.js?v=6"></script>
+    <script src="Messages.js?v=6"></script>
+</body>
+</html>

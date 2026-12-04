@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>My Laundry · May Lavandera</title>
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Cdashboard.css">
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="customer-shell">
+        <header class="customer-topbar">
+            <div class="logo-icon"><i class="fas fa-water"></i> May Lavandera</div>
+            <nav class="customer-nav">
+                <a href="Cdashboard.html" class="customer-nav-item active"><i class="fas fa-home"></i> Home</a>
+                <a href="Chistory.html" class="customer-nav-item"><i class="fas fa-clock-rotate-left"></i> History</a>
+                <a href="Clost.html" class="customer-nav-item"><i class="fas fa-box-open"></i> Lost Item</a>
+                <a href="Cmessage.html" class="customer-nav-item"><i class="fas fa-comments"></i> Messages</a>
+                <a href="Cprofile.html" class="customer-nav-item"><i class="fas fa-user"></i> Profile</a>
+            </nav>
+            <div class="customer-topbar-right">
+
+                <a href="Cprofile.html" class="user-profile" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px;padding:6px 10px;border-radius:12px;transition:background 0.2s ease;" onmouseover="this.style.background='#faf7f0'" onmouseout="this.style.background='transparent'" title="View profile">
+                    <span id="profile-name">…</span>
+                    <div class="avatar" id="profile-avatar">·</div>
+                </a>
+
+                <button class="logout-btn" onclick="openLogoutModal()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></button>
+            </div>
+        </header>
+
+        <main class="customer-main">
+
+            <div id="ready-banner" style="display:none;background:linear-gradient(135deg,#e3f5ec,#d1f0dd);border:1px solid #b6e5c9;padding:20px 26px;border-radius:20px;margin-bottom:24px;"></div>
+
+            <div class="customer-hero">
+                <div class="customer-hero-text">
+                    <span class="customer-hero-eyebrow" id="hero-greeting">GOOD AFTERNOON</span>
+                    <h2>Welcome back, <span id="hero-name">there</span></h2>
+                    <p>Your laundry is moving along nicely. Track it live or get ready to claim it.</p>
+                </div>
+                <div class="customer-hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" id="hero-active-orders">0</span>
+                        <span class="hero-stat-label">Active orders</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" id="hero-completed">0</span>
+                        <span class="hero-stat-label">Completed</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" id="hero-points">0</span>
+                        <span class="hero-stat-label">Fresh points</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customer-section-title">
+                <h3>Active order</h3>
+                <span class="section-hint" id="updated-hint">Updated just now</span>
+            </div>
+
+            <div class="active-order-card">
+                <div class="active-order-header">
+                    <div>
+                        <div class="order-status-badge" id="order-badge">ORDER — IN PROGRESS</div>
+                        <h3 id="order-heading">Fresh, folded, and almost ready.</h3>
+                        <p id="order-summary">—</p>
+                    </div>
+                    <div class="order-meta">
+                        <div class="order-meta-item">
+                            <span>Received</span>
+                            <strong id="order-received">—</strong>
+                        </div>
+                        <div class="order-meta-item">
+                            <span>Ready by</span>
+                            <strong id="order-ready-by">—</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill" style="width: 15%;"></div>
+                </div>
+                <div class="progress-steps" id="progress-steps">
+                    <div class="progress-step" data-step="Received"><i class="fas fa-circle"></i> Received</div>
+                    <div class="progress-step" data-step="Washing"><i class="fas fa-circle"></i> Washing</div>
+                    <div class="progress-step" data-step="Drying"><i class="fas fa-circle"></i> Drying</div>
+                    <div class="progress-step" data-step="Ready"><i class="fas fa-circle"></i> Ready</div>
+                </div>
+
+                <div class="order-actions">
+                    <button class="btn-primary" onclick="goTrack()"><i class="fas fa-location-crosshairs"></i> Track My Laundry</button>
+                    <button class="btn-secondary" onclick="window.location.href='Claundry.html'"><i class="fas fa-qrcode"></i> Claim Laundry</button>
+                </div>
+            </div>
+
+            <div class="customer-section-title"><h3>Quick actions</h3></div>
+            <div class="customer-quick-grid">
+                <div class="customer-quick-card" onclick="openBookingModal()">
+                    <div class="customer-quick-icon" style="background: linear-gradient(135deg, #e0fafc, #b8f0f4); color: #0e9aa7;">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div>
+                        <h4>Book a pickup</h4>
+                        <p>Schedule a new laundry pickup</p>
+                    </div>
+                </div>
+                <div class="customer-quick-card" onclick="window.location.href='Claundry.html'">
+                    <div class="customer-quick-icon" style="background: linear-gradient(135deg, #e6f0fb, #b8d4f0); color: #2a5fa8;">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div>
+                        <h4>Show pickup pass</h4>
+                        <p>Open your QR claim ticket</p>
+                    </div>
+                </div>
+                <div class="customer-quick-card" onclick="showToast('Pricing list coming soon!', 'info')">
+                    <div class="customer-quick-icon" style="background: linear-gradient(135deg, #fdf2df, #fbe4b8); color: #a8600f;">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div>
+                        <h4>Services &amp; pricing</h4>
+                        <p>Browse our laundry rates</p>
+                    </div>
+                </div>
+                <div class="customer-quick-card" onclick="showToast('Support chat coming soon!', 'info')">
+                    <div class="customer-quick-icon" style="background: linear-gradient(135deg, #fbe9e9, #f5c8c8); color: #b83232;">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div>
+                        <h4>Contact support</h4>
+                        <p>Chat with our team</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customer-section-title"><h3>Recent activity</h3></div>
+            <div class="activity-list" id="activity-list">
+                <div class="activity-item"><div class="activity-body"><div class="activity-title">Loading activity…</div></div></div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+                <a href="Chistory.html" style="color:#0e9aa7;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;transition:all 0.2s ease;"
+                   onmouseover="this.style.background='#e0fafc';this.style.color='#0e9aa7'"
+                   onmouseout="this.style.background='transparent';this.style.color='#0e9aa7'">
+                    View all history <i class="fas fa-arrow-right" style="font-size:12px;"></i>
+                </a>
+            </div>
+
+            <div class="loyalty-card">
+                <div class="loyalty-left">
+                    <div class="loyalty-badge"><i class="fas fa-crown"></i></div>
+                    <div>
+                        <h4>Fresh Rewards</h4>
+                        <p id="loyalty-text">Earn 1 point for every ₱10 on claimed orders.</p>
+                    </div>
+                </div>
+                <div class="loyalty-right">
+                    <div class="loyalty-progress">
+                        <div class="loyalty-progress-fill" id="loyalty-fill" style="width: 0%;"></div>
+                    </div>
+                    <span class="loyalty-tier" id="loyalty-tier">Bronze Tier</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Booking modal -->
+    <div id="booking-modal" class="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(27,31,59,0.55);backdrop-filter:blur(6px);justify-content:center;align-items:center;z-index:2000;padding:24px;">
+        <div style="background:#fff;padding:40px;border-radius:26px;width:100%;max-width:520px;box-shadow:0 30px 70px rgba(27,31,59,0.30);max-height:calc(100vh - 48px);overflow-y:auto;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
+                <h3 style="font-family:'Fraunces',serif;font-size:22px;color:#1b1f3b;font-weight:700;letter-spacing:-0.025em;">Book a pickup</h3>
+                <button onclick="closeBookingModal()" style="background:#faf7f0;border:none;font-size:16px;cursor:pointer;color:#55607a;width:40px;height:40px;border-radius:8px;display:flex;justify-content:center;align-items:center;"><i class="fas fa-times"></i></button>
+            </div>
+            <p style="color:#55607a;margin-bottom:22px;font-size:14px;line-height:1.6;">Tell us roughly what you're sending. The attendant will confirm the exact weight at drop-off.</p>
+
+            <form onsubmit="submitBooking(event)">
+                <div style="margin-bottom:18px;">
+                    <label style="display:block;margin-bottom:8px;font-size:13px;font-weight:800;color:#2d3547;letter-spacing:0.07em;text-transform:uppercase;">Service</label>
+                    <select id="booking-service" style="width:100%;padding:14px 16px;border:1.5px solid #ebe6db;border-radius:12px;font-family:inherit;font-size:15px;background:#fbfaf7;outline:none;">
+                        <option>Wash &amp; Fold</option>
+                        <option>Wash + Dry</option>
+                    </select>
+                </div>
+                <div style="display:flex;gap:12px;">
+                    <div style="flex:1;margin-bottom:18px;">
+                        <label style="display:block;margin-bottom:8px;font-size:13px;font-weight:800;color:#2d3547;letter-spacing:0.07em;text-transform:uppercase;">Weight (kg)</label>
+                        <input type="number" id="booking-weight" min="0.5" step="0.5" value="3" required
+                            style="width:100%;padding:14px 16px;border:1.5px solid #ebe6db;border-radius:12px;font-family:inherit;font-size:15px;background:#fbfaf7;outline:none;">
+                    </div>
+                    <div style="flex:1;margin-bottom:18px;">
+                        <label style="display:block;margin-bottom:8px;font-size:13px;font-weight:800;color:#2d3547;letter-spacing:0.07em;text-transform:uppercase;">Items</label>
+                        <input type="number" id="booking-items" min="1" step="1" value="8" required
+                            style="width:100%;padding:14px 16px;border:1.5px solid #ebe6db;border-radius:12px;font-family:inherit;font-size:15px;background:#fbfaf7;outline:none;">
+                    </div>
+                </div>
+                <div style="margin-bottom:22px;">
+                    <label style="display:block;margin-bottom:8px;font-size:13px;font-weight:800;color:#2d3547;letter-spacing:0.07em;text-transform:uppercase;">Notes (optional)</label>
+                    <textarea id="booking-notes" rows="3" placeholder="e.g. Separate whites from colors"
+                        style="width:100%;padding:14px 16px;border:1.5px solid #ebe6db;border-radius:12px;font-family:inherit;font-size:15px;background:#fbfaf7;outline:none;resize:vertical;"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%;">
+                    <i class="fas fa-check"></i> Confirm booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="logout-modal" class="logout-modal-overlay">
+        <div class="logout-modal">
+            <div class="logout-modal-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <h3>Log out?</h3>
+            <p>You'll be signed out of your account. You can log back in anytime.</p>
+            <div class="logout-modal-actions">
+                <button type="button" class="logout-modal-cancel" onclick="closeLogoutModal()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button type="button" class="logout-modal-confirm" onclick="confirmLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Log out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api_client.js"></script>
+    <script src="Cdashboard.js"></script>
+</body>
+</html>
